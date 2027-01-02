@@ -126,7 +126,7 @@ using (public.is_forum_admin()) with check (public.is_forum_admin());
 drop policy if exists "Cohort members read forum messages" on public.forum_messages;
 create policy "Cohort members read forum messages" on public.forum_messages for select to authenticated
 using (
-  public.is_cohort_member(cohort_id)
+  (public.is_cohort_member(cohort_id) or public.is_assigned_lecturer(course_day_id) or public.is_forum_admin())
   and exists (select 1 from public.course_days d where d.id = course_day_id and d.cohort_id = cohort_id)
 );
 
